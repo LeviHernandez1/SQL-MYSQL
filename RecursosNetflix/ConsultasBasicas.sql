@@ -110,4 +110,3 @@ SELECT titulo FROM Series WHERE serie_id = 8; -- Arcane
 SELECT titulo, duracion FROM Episodios
 ORDER BY duracion DESC
 LIMIT 1; -- 'The Sign of Three', '93'
-
