@@ -93,3 +93,48 @@ ON e.serie_id = s.serie_id
 WHERE duracion > 30
 ORDER BY s.titulo ASC;
 
+## UNION ALL
+-- Se utiliza para combinar el conjunto de resultados de dos o mas declaraciones SELECT
+-- Cada declaracion SELECT dentro de UNION debe tener el mismo número de columnas
+## UNION y UNION ALL
+-- Union selecciona solo valores distintos de forma predeterminada
+-- Miestras que UNION ALL permite duplicados
+
+SELECT * FROM series
+WHERE genero = 'Ciencia ficcion';
+
+SELECT * FROM series
+WHERE genero = 'Ciencia ficcion'
+UNION ALL
+SELECT * FROM series
+WHERE genero = 'Drama'
+UNION ALL
+SELECT * FROM series
+WHERE genero = 'Ciencia ficcion';
+
+-- Trabajo de clase
+SELECT * FROM Series
+WHERE genero = 'Ciencia ficción'
+UNION ALL
+SELECT * FROM Series
+WHERE genero = 'Drama';
+
+## UNION
+-- Pra combinar con UNION es necesario que se tenga el mismo tipo de dato y el mismo orden de las columnas consultadas
+SELECT titulo, genero FROM series
+WHERE genero = 'Ciencia ficción'
+UNION
+SELECT titulo, genero FROM series
+WHERE genero = 'Drama'
+UNION
+SELECT titulo, genero FROM series
+WHERE genero = 'Drama';
+
+## Tababo de clase
+SELECT * FROM Episodios
+WHERE duracion > 20
+UNION
+SELECT * FROM Episodios
+WHERE rating_imdb >9
+ORDER BY titulo ASC;
+
